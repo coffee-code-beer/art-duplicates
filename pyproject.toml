@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "art-duplicates"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["Pillow>=10", "rich>=13"]
+readme = "README.md"
+
+[project.scripts]
+art-duplicates = "art_duplicates.cli:main"
