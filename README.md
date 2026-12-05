@@ -45,3 +45,13 @@ art-duplicates -r --no-html
 ## Тесты
 
 `python -m unittest discover -s tests -v`
+
+## Удаление
+
+В PowerShell выполните команду тем же Python, которым установили утилиту:
+
+```powershell
+python -m pip uninstall art-duplicates
+```
+
+Когда `pip` запросит подтверждение, введите `y`. Если папка `Scripts` нужна для других команд Python, оставьте её в `PATH`.
