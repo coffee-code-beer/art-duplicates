@@ -6,8 +6,8 @@ from typing import Iterator
 
 from PIL import Image, ImageChops, ImageFilter, ImageOps, ImageStat
 
-EXTENSIONS = {".jpg", ".jpeg", ".png"}
-FORMATS = {"JPEG", "PNG"}
+EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
+FORMATS = {"JPEG", "PNG", "WEBP"}
 ANALYSIS_SIZE = (320, 320)
 
 

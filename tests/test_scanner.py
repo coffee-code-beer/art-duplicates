@@ -45,6 +45,20 @@ class ScannerTests(unittest.TestCase):
         self.assertFalse(match.exact)
         self.assertEqual({match.first.name, match.second.name}, {"original.PNG", "resaved.jpeg"})
 
+    def test_webp_matches_png_with_either_extension(self):
+        for extension in (".webp", ".jpg"):
+            with self.subTest(extension=extension):
+                candidate = self.root / f"resaved{extension}"
+                self.image.save(candidate, format="WEBP", lossless=True)
+                result = scan(self.root)
+                self.assertEqual(result.errors, [])
+                self.assertEqual(result.checked, 2)
+                self.assertEqual(len(result.matches), 1)
+                match = result.matches[0]
+                self.assertFalse(match.exact)
+                self.assertEqual({match.first.name, match.second.name}, {"original.PNG", candidate.name})
+                candidate.unlink()
+
     def test_transparency_change_remains_distinct(self):
         modified = self.image.convert("RGBA")
         ImageDraw.Draw(modified).rectangle((13, 16, 40, 55), fill=(0, 0, 0, 0))
